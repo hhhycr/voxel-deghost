@@ -1,5 +1,7 @@
 # VoxelDeghost
 
+[![CI](https://github.com/hhhycr/voxel-deghost/actions/workflows/ci.yml/badge.svg)](https://github.com/hhhycr/voxel-deghost/actions/workflows/ci.yml)
+
 **简体中文** · [<kbd>English</kbd>](README.en.md)
 
 **用连续空闲观测清理激光雷达点云残影。**

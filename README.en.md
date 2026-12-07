@@ -1,5 +1,7 @@
 # VoxelDeghost
 
+[![CI](https://github.com/hhhycr/voxel-deghost/actions/workflows/ci.yml/badge.svg)](https://github.com/hhhycr/voxel-deghost/actions/workflows/ci.yml)
+
 [<kbd>简体中文</kbd>](README.md) · **English**
 
 **LiDAR point-cloud ghost removal using continuous free-space evidence.**

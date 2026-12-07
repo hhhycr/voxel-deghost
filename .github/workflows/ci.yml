@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gcc:
+    name: GCC (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run tests
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude tests/cleaner_test.cpp -o voxel-deghost-test
+          ./voxel-deghost-test
+
+  clang:
+    name: Clang (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run tests
+        run: |
+          clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude tests/cleaner_test.cpp -o voxel-deghost-test
+          ./voxel-deghost-test
+
+  msvc:
+    name: MSVC (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build and run tests
+        run: |
+          cl /nologo /EHsc /std:c++17 /W4 /Iinclude tests\cleaner_test.cpp /Fe:voxel-deghost-test.exe
+          .\voxel-deghost-test.exe
